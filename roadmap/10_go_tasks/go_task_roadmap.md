@@ -21,13 +21,13 @@
 - [x] **In-memory KV с TTL** — map + `time.AfterFunc` или горутина-чистильщик.
 - [x] **HTTP Middleware** — logging, recovery (panic), auth (обертки над `http.Handler`).
 - [x] **HTTP Сервис** — REST API + graceful shutdown + `ReadTimeout`/`WriteTimeout`.
-- [ ] **Atomic counter** — `sync/atomic`.
-- [ ] **Generics** — базово: обобщённый `Filter`/`Map`, `comparable`.
+- [x] **Atomic counter** — `sync/atomic`.
+- [x] **Generics** — базово: обобщённый `Filter`/`Map`, `comparable`.
 
 ## TIER 3: GOTCHAS И ЛОВУШКИ (ЗНАТЬ НАИЗУСТЬ)
 
 ### Каналы
-- [ ] **Закрытый канал** — паника при записи, нулевое значение при чтении. Кто должен закрывать?
+- [x] **Закрытый канал** — паника при записи, нулевое значение при чтении. Кто должен закрывать?
 - [ ] **Nil-канал** — блокировка навсегда при чтении/записи.
 - [ ] **select + default** — неблокирующее чтение.
 - [ ] **select при отмене** — продюсер пишет в канал через `select { case <-ctx.Done() ... }` против дедлока.
