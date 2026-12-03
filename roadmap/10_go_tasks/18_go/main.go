@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"sync"
+)
 
 // panic / recover (Когда использовать и почему только в defer)
 /*
@@ -292,6 +295,7 @@ func slowDeferInLoop(n int) {
 }
 
 func main() {
+	sync.Pool{}
 	fastDefer()
 	slowDeferInLoop(3)
 }

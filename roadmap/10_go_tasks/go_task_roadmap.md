@@ -45,9 +45,9 @@
 
 ## TIER 4: ТЕОРИЯ (ПРОЧИТАТЬ)
 - [x] **Memory model / happens-before** — что гарантируют каналы, мьютексы, atomic.
-- [ ] **Goroutine leak** — типовые причины утечек и как их найти (`goleak`, `runtime.NumGoroutine`).
-- [ ] **Ошибки: Wrapping + errors.Is/As** — как проверять обёрнутые ошибки.
-- [ ] **sync.Pool** — концепция и когда имеет смысл.
+- [x] **Goroutine leak** — типовые причины утечек и как их найти (`goleak`, `runtime.NumGoroutine`).
+- [x] **Ошибки: Wrapping + errors.Is/As** — как проверять обёрнутые ошибки.
+- [x] **sync.Pool** — концепция и когда имеет смысл.
 ---
 ## ТОП-10 GO-ЗАДАЧ
 1. **Worker Pool** — почти всегда
