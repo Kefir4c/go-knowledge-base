@@ -2,8 +2,8 @@
 
 ## TIER 1: ЗАПРОСЫ И ТРАНЗАКЦИИ (ПРАКТИКА)
 
-- [ ] **JOIN-ы и поиск пропусков** — `LEFT JOIN ... WHERE right.id IS NULL` vs `NOT EXISTS` (и почему `NOT IN` ломается на `NULL`)
-- [ ] **Группировка и фильтрация** — `GROUP BY` + `HAVING` + `FILTER (WHERE ...)` (несколько метрик за один проход)
+- [x] **JOIN-ы и поиск пропусков** — `LEFT JOIN ... WHERE right.id IS NULL` vs `NOT EXISTS` (и почему `NOT IN` ломается на `NULL`)
+- [x] **Группировка и фильтрация** — `GROUP BY` + `HAVING` + `FILTER (WHERE ...)` (несколько метрик за один проход)
 - [ ] **Оконные функции** — `ROW_NUMBER()`, `DENSE_RANK()`, `LAG()` / `LEAD()`, `SUM() OVER (...)` (топ-N в группе и динамика)
 - [ ] **Борьба с N+1 и Upsert** — замена N+1 на `JOIN` / `WHERE id = ANY($1)`, `INSERT ... ON CONFLICT DO UPDATE`, `RETURNING`
 - [ ] **Безопасное списание баланса** — пессимистичная (`SELECT ... FOR UPDATE`) vs оптимистичная блокировка (`version`)
