@@ -60,9 +60,8 @@ LEFT JOIN payments p AS p.order_id = o.id
 GROUP BY u.id, u.name;
 
 /*
-
 Двусторонняя сверка данных (FULL OUTER JOIN + IS DISTINCT FROM)
-Задача: Есть таблица платежей в нашем сервисе payments (tx_id, amount) и выписка из банка
+Есть таблица платежей в нашем сервисе payments (tx_id, amount) и выписка из банка
 bank_statement (tx_id, amount). Найти за один проход все расхождения: платежи, которые
 есть только у нас, только в банке, или где не совпадает сумма (учитывая, что amount может быть NULL
 Для двустороннего поиска расхождений между двумя источниками использую FULL OUTER JOIN, а для
@@ -86,13 +85,14 @@ WHERE p.tx_id IS NULL
 
 /*
 Физика выполнения JOIN в PostgreSQL (3 алгоритма планировщика)
-Задача: На собесе дают два запроса на таблицах по 50 млн строк и спрашивают,
+два запроса на таблицах по 50 млн строк и спрашивают,
 какой физический алгоритм соединения выберет планировщик Postgres и почему:
 Планировщик выбирает между Nested Loop (для точечных выборок по индексу),
 Hash Join (для больших несортированных таблиц — здесь критичен параметр
 work_mem, чтобы хэш не ушел на диск) и Merge Join (когда оба потока
 уже отсортированы по ключу)
 */
+
 -- 1. Nested Loop Join (Вложенный цикл)
 -- Выбирается, когда слева мало строк (например, 10 юзеров по фильтру),
 -- а справа есть B-Tree индекс на user_id.
@@ -158,9 +158,7 @@ LEFT JOIN user_orders uo AS uo.user_id = u.id
 LEFT JOIN user_tickets ut AS ut.user_id = u.id
 
 /*
-
 Отчет по складам и зависшим товарам
-
 Схема таблиц:
 • warehouses (id BIGINT PRIMARY KEY, city TEXT, is_active BOOLEAN)
 • shipments (id BIGINT PRIMARY KEY, warehouse_id BIGINT NULL, status TEXT, created_at TIMESTAMPTZ)
